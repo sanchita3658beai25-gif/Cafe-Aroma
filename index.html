@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Cafe Aroma — Premium Specialty Coffee & Warm Desserts</title>
+    <meta name="description" content="Cafe Aroma — slow-poured single-origin coffee, hand-baked warm desserts, and a cozy corner to belong. Book your table or craft your signature brew." />
+    <!-- Preconnect for web fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Google Fonts: Playfair Display for headers, Outfit for modern, clean body & sans-serif UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Styling -->
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <!-- =============== AUTH SCREEN =============== -->
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-bg"></div>
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="logo-mark">☕</span>
+          <h1>Cafe Aroma</h1>
+          <p>Where every sip tells a story</p>
+        </div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Sign In</button>
+          <button class="auth-tab" data-tab="signup">Create Account</button>
+        </div>
+        <form id="login-form" class="auth-form active" autocomplete="off">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="you@cafearoma.com" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" required minlength="4" placeholder="••••••••" />
+          </label>
+          <button type="submit" class="btn-primary">Brew Me In</button>
+          <button type="button" class="btn-secondary google-btn" id="google-login-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path fill="#EA4335" d="M12 5.04c1.67 0 3.19.58 4.38 1.69l3.27-3.27C17.67 1.58 15.02 1 12 1 7.37 1 3.4 3.65 1.58 7.5l3.96 3.07C6.46 7.42 9.02 5.04 12 5.04z"/><path fill="#4285F4" d="M23.49 12.27c0-.81-.07-1.59-.2-2.36H12v4.51h6.46c-.29 1.48-1.14 2.73-2.4 3.58l3.76 2.91c2.2-2.03 3.67-5.01 3.67-8.64z"/><path fill="#FBBC05" d="M5.54 14.77C5.16 13.62 4.95 12.4 4.95 11.2s.21-2.42.59-3.57L1.58 4.56C.57 6.56 0 8.81 0 11.2s.57 4.64 1.58 6.64l3.96-3.07z"/><path fill="#34A853" d="M12 23c3.24 0 5.97-1.07 7.96-2.91l-3.76-2.91c-1.1.74-2.5 1.18-4.2 1.18-3.02 0-5.58-2.38-6.49-5.46L1.55 16C3.36 19.85 7.33 22.5 12 23z"/></svg> Continue with Google
+          </button>
+          <p class="auth-foot">New here? <a href="#" data-switch="signup">Create an account</a></p>
+        </form>
+        <form id="signup-form" class="auth-form" autocomplete="off">
+          <label>
+            <span>Full Name</span>
+            <input type="text" name="name" required placeholder="Aria Sharma" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required placeholder="you@cafearoma.com" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input type="password" name="password" required minlength="4" placeholder="Create a password" />
+          </label>
+          <button type="submit" class="btn-primary">Join the Aroma</button>
+          <p class="auth-foot">Already part of the family? <a href="#" data-switch="login">Sign in</a></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- =============== MAIN APP =============== -->
+    <div id="app" class="app hidden">
+      <!-- Side brand -->
+      <aside class="side-brand">
+        <div class="side-brand-inner">
+          <span class="logo-mark">☕</span>
+          <h1>Cafe<br/>Aroma</h1>
+          <p>est. 2014</p>
+        </div>
+      </aside>
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <nav class="topnav">
+          <a href="#home" class="navlink active" data-link="home">
+            <i data-lucide="home"></i> <span>Home</span>
+          </a>
+          <a href="#about" class="navlink" data-link="about">
+            <i data-lucide="info"></i> <span>About</span>
+          </a>
+          <a href="#menu" class="navlink" data-link="menu">
+            <i data-lucide="coffee"></i> <span>Menu</span>
+          </a>
+          <a href="#brew-lab" class="navlink" data-link="brew-lab">
+            <i data-lucide="beaker"></i> <span>Brew Lab</span>
+          </a>
+          <a href="#book-table" class="navlink" data-link="book-table">
+            <i data-lucide="calendar"></i> <span>Book Table</span>
+          </a>
+          <a href="#dashboard" class="navlink" data-link="dashboard">
+            <i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+          </a>
+          <a href="#feedback" class="navlink" data-link="feedback">
+            <i data-lucide="star"></i> <span>Feedback</span>
+          </a>
+          <a href="#admin-portal" class="navlink hidden" id="nav-admin-link" data-link="admin-portal">
+            <i data-lucide="sliders"></i> <span>Admin</span>
+          </a>
+          <a href="#" class="navlink cart-link" id="cart-drawer-trigger">
+            <i data-lucide="shopping-cart"></i> <span>Cart</span>
+            <span class="cart-badge" id="cart-badge">0</span>
+          </a>
+        </nav>
+        <div class="topbar-actions">
+          <div class="user-nav-badge hidden" id="user-nav-profile" title="Go to Dashboard">
+            <span class="user-nav-avatar" id="user-nav-avatar">U</span>
+            <span class="user-nav-points" id="user-nav-points">0 pts</span>
+          </div>
+          
+          <!-- Ambient Soundscape Dropdown Mixer -->
+          <div class="soundscape-selector-container">
+            <button id="soundscape-btn-trigger" class="icon-btn" title="Cozy Soundscape Mixer">
+              <i data-lucide="volume-x" class="sound-icon-off"></i>
+              <i data-lucide="volume-2" class="sound-icon-on hidden"></i>
+            </button>
+            <div class="soundscape-dropdown-panel hidden" id="soundscape-dropdown-panel">
+              <div class="soundscape-panel-header">
+                <h4>Ambience Mixer</h4>
+                <button id="soundscape-master-btn" class="btn-primary btn-sm" style="padding: 2px 8px; font-size: 0.75rem;">Enable</button>
+              </div>
+              <div class="mixer-sliders">
+                <div class="mixer-slider-row">
+                  <span class="mixer-label">☕ Cafe Hum</span>
+                  <input type="range" id="slider-vol-hum" min="0" max="100" value="40" class="mixer-slider-input">
+                </div>
+                <div class="mixer-slider-row">
+                  <span class="mixer-label">🌧️ Rainy Glass</span>
+                  <input type="range" id="slider-vol-rain" min="0" max="100" value="0" class="mixer-slider-input">
+                </div>
+                <div class="mixer-slider-row">
+                  <span class="mixer-label">🔥 Hearth Logs</span>
+                  <input type="range" id="slider-vol-fire" min="0" max="100" value="0" class="mixer-slider-input">
+                </div>
+                <div class="mixer-slider-row">
+                  <span class="mixer-label">👥 Quiet Babble</span>
+                  <input type="range" id="slider-vol-chatter" min="0" max="100" value="0" class="mixer-slider-input">
+                </div>
+                <div class="mixer-slider-row">
+                  <span class="mixer-label">🎹 Jazz Piano</span>
+                  <input type="range" id="slider-vol-jazz" min="0" max="100" value="0" class="mixer-slider-input">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Roast Accent Customizer Dropdown -->
+          <div class="accent-selector-container">
+            <button id="accent-btn-trigger" class="icon-btn" title="Select Roast Accent Theme">
+              <i data-lucide="palette"></i>
+            </button>
+            <div class="accent-dropdown-panel hidden" id="accent-dropdown-panel">
+              <h4>Choose Accent</h4>
+              <div class="accent-options-grid">
+                <button class="accent-opt-btn active" data-accent="espresso" style="background:#b87333;" title="Classic Espresso"></button>
+                <button class="accent-opt-btn" data-accent="caramel" style="background:#d4a373;" title="Caramel Drizzle"></button>
+                <button class="accent-opt-btn" data-accent="matcha" style="background:#557a46;" title="Matcha Zen"></button>
+                <button class="accent-opt-btn" data-accent="taro" style="background:#8e7cc3;" title="Taro Dream"></button>
+              </div>
+            </div>
+          </div>
+
+          <button id="admin-mode-toggle" class="icon-btn" title="Toggle Admin Dashboard">
+            <i data-lucide="settings"></i>
+          </button>
+          <button id="theme-toggle" class="icon-btn" title="Toggle dark mode">
+            <i data-lucide="moon" class="theme-icon-dark"></i>
+            <i data-lucide="sun" class="theme-icon-light hidden"></i>
+          </button>
+          <button id="logout-btn" class="icon-btn ghost" title="Sign out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- HOME -->
+        <section id="home" class="page page-home active">
+          <div class="hero">
+            <div class="hero-text">
+              <div class="hero-badges">
+                <span class="badge-status">
+                  <span class="dot-live"></span> <span id="hours-status-text">Open Now · Closes at 11 PM</span>
+                </span>
+                <span class="badge-rating">
+                  <i data-lucide="star"></i> Rated 4.9 by 2,000+ lovers
+                </span>
+              </div>
+              <p class="eyebrow">Hand-crafted · Single-origin · Always fresh</p>
+              <h2>A quieter corner<br/><span>for louder ideas.</span></h2>
+              <p class="lead">Slow-poured coffee, warm pastries, and a room that feels like a long exhale.</p>
+              <div class="hero-cta">
+                <button class="btn-primary" data-link="menu">Order Now</button>
+                <button class="btn-ghost" data-link="about">Our Story</button>
+              </div>
+            </div>
+            <div class="hero-art">
+              <div class="cup-canvas-wrapper" style="position:relative; width:220px; height:240px; margin:0 auto;">
+                <canvas id="hero-steam-canvas" width="220" height="240" style="position:absolute; bottom:60px; left:0; width:100%; height:180px; pointer-events:none; z-index:5;"></canvas>
+                <div class="cup">
+                  <div class="steam s1"></div>
+                  <div class="steam s2"></div>
+                  <div class="steam s3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Today's Specials Carousel -->
+          <div class="carousel-section">
+            <div class="carousel-header">
+              <div>
+                <h3>Today's Signature Specials</h3>
+                <p>Specially selected creations from our master baristas</p>
+              </div>
+              <div class="carousel-nav">
+                <button id="carousel-prev" class="icon-btn"><i data-lucide="chevron-left"></i></button>
+                <button id="carousel-next" class="icon-btn"><i data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+            <div class="carousel-viewport">
+              <div class="carousel-track" id="carousel-track">
+                <!-- Carousel items dynamically loaded -->
+              </div>
+            </div>
+          </div>
+
+          <div class="home-strip">
+            <div>
+              <i data-lucide="award"></i>
+              <strong>12 yrs</strong>
+              <span>brewing daily</span>
+            </div>
+            <div>
+              <i data-lucide="cup-soap"></i>
+              <strong>40+</strong>
+              <span>signature drinks</span>
+            </div>
+            <div>
+              <i data-lucide="clock"></i>
+              <strong>7am–11pm</strong>
+              <span>open every day</span>
+            </div>
+            <div>
+              <i data-lucide="star"></i>
+              <strong>★ 4.9</strong>
+              <span>from our regulars</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="page">
+          <h2 class="page-title">Our Story</h2>
+          <div class="about-grid">
+            <div class="about-img"></div>
+            <div class="about-copy">
+              <p>Cafe Aroma began in a small corner shop with one espresso machine and a hand-written menu. A decade later, the idea hasn't changed: <em>good coffee, gentle music, and a place that feels like home.</em></p>
+              <p>We roast our beans in small batches, bake our brownies every morning, and serve everything on warm ceramic. The chairs are deliberately a little soft — we want you to stay.</p>
+              <ul class="about-list">
+                <li>
+                  <i data-lucide="gem"></i>
+                  <span>Single-origin coffee, roasted weekly</span>
+                </li>
+                <li>
+                  <i data-lucide="cake"></i>
+                  <span>Pastries & desserts baked in-house</span>
+                </li>
+                <li>
+                  <i data-lucide="wifi"></i>
+                  <span>Free Wi-Fi, slow music, no rush</span>
+                </li>
+                <li>
+                  <i data-lucide="armchair"></i>
+                  <span>A corner table is always waiting</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Artisanal process visual steps -->
+          <div class="process-section">
+            <h3>Our Crafting Process</h3>
+            <div class="process-steps">
+              <div class="process-step-card">
+                <span class="step-num">01</span>
+                <h4>Sourcing Beans</h4>
+                <p>We source certified single-origin Arabica beans directly from organic estates in Chikmagalur.</p>
+              </div>
+              <div class="process-step-card">
+                <span class="step-num">02</span>
+                <h4>Small Batch Roasting</h4>
+                <p>Roasting weekly at specific thermal curves to lock in fruity, caramel, and chocolate undertones.</p>
+              </div>
+              <div class="process-step-card">
+                <span class="step-num">03</span>
+                <h4>Brewing Precision</h4>
+                <p>Ground on flat-burr grinders and extracted at exact temperature and bar values.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonials section -->
+          <div class="testimonials-section">
+            <h3>What Our Regulars Say</h3>
+            <div class="testimonial-slider-wrap">
+              <div class="testimonial-card">
+                <p class="test-text">"The cozy fireplace table is my favorite spot to write. The oat milk lattes are consistently creamy and the team knows my name. A rare cafe that gets everything right."</p>
+                <div class="test-user">
+                  <strong>Anya Sen</strong>
+                  <span>Regular since 2018</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instagram Gallery Section -->
+          <div class="instagram-section">
+            <h3>#CafeAromaMoments</h3>
+            <p>Share your favorite corners. Tag us on Instagram.</p>
+            <div class="insta-grid">
+              <div class="insta-tile img1" style="background-image:url('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=500&auto=format&fit=crop')"></div>
+              <div class="insta-tile img2" style="background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=500&auto=format&fit=crop')"></div>
+              <div class="insta-tile img3" style="background-image:url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=500&auto=format&fit=crop')"></div>
+              <div class="insta-tile img4" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&auto=format&fit=crop')"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- MENU -->
+        <section id="menu" class="page">
+          <div class="menu-head">
+            <h2 class="page-title">The Menu</h2>
+            <div class="menu-controls-bar">
+              <div class="menu-tabs" id="menu-tabs">
+                <button class="menu-tab active" data-filter="all">All</button>
+                <button class="menu-tab" data-filter="Coffee">Coffee</button>
+                <button class="menu-tab" data-filter="Snack">Snacks</button>
+                <button class="menu-tab" data-filter="Mains">Mains</button>
+                <button class="menu-tab" data-filter="Dessert">Desserts</button>
+                <button class="menu-tab" data-filter="Cooler">Coolers</button>
+              </div>
+              <div class="menu-diet-toggles" id="diet-filters">
+                <button class="diet-tab" data-diet="veg">🌿 Veg Only</button>
+                <button class="diet-tab" data-diet="sugar-free">🍬 Sugar-Free</button>
+                <button class="diet-tab" data-diet="high-caffeine">⚡ High Caffeine</button>
+              </div>
+              <div class="search-box">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="search" id="menu-search" placeholder="Search the menu…" />
+              </div>
+            </div>
+          </div>
+          <div class="menu-grid" id="menu-grid"></div>
+        </section>
+
+        <!-- BREW LAB (Interactive Customizer) -->
+        <section id="brew-lab" class="page">
+          <div class="section-header">
+            <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; width:100%;">
+              <div>
+                <h2 class="page-title">The Brew Lab</h2>
+                <p class="section-subtitle">Be your own barista. Craft, name, and order your signature coffee.</p>
+              </div>
+              <div class="brew-mode-tabs" id="brew-mode-tabs">
+                <button class="brew-mode-tab active" data-mode="customizer"><i data-lucide="sliders" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> Customizer</button>
+                <button class="brew-mode-tab" data-mode="minigame"><i data-lucide="gamepad-2" style="width:14px;height:14px;display:inline-block;vertical-align:middle;margin-right:4px;"></i> Brew Challenge</button>
+              </div>
+            </div>
+          </div>
+          
+          <div class="brew-container" id="brew-customizer-panel">
+            <div class="brew-visualizer">
+              <div class="steam-container">
+                <div class="custom-steam cs1"></div>
+                <div class="custom-steam cs2"></div>
+                <div class="custom-steam cs3"></div>
+              </div>
+              <div class="canvas-cup-container" style="position:relative;">
+                <canvas id="customizer-steam-canvas" width="220" height="240" style="position:absolute; bottom:60px; left:50%; transform:translateX(-50%); width:220px; height:240px; pointer-events:none; z-index:10;"></canvas>
+                <div class="canvas-cup" id="liquid-cup">
+                  <div class="cup-lip"></div>
+                  <div class="cup-handle"></div>
+                  <div class="liquid-wrapper">
+                    <!-- Layer 3: Toppings (visual effect) -->
+                    <div class="liquid-layer layer-topping" id="layer-topping">
+                      <div class="topping-foam hidden" id="foam-topping-cream"></div>
+                      <div class="topping-drizzle-caramel hidden" id="foam-topping-caramel"></div>
+                      <div class="topping-shavings hidden" id="foam-topping-shavings"></div>
+                      <div class="topping-dust hidden" id="foam-topping-cinnamon"></div>
+                    </div>
+                    <!-- Layer 2: Milk/Foam -->
+                    <div class="liquid-layer layer-milk" id="layer-milk"></div>
+                    <!-- Layer 1: Beverage Base -->
+                    <div class="liquid-layer layer-base" id="layer-base"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="brew-badge" id="customizer-badge">Espresso (Grande)</div>
+              
+              <!-- Realtime Strength Meter -->
+              <div class="customizer-strength-gauge">
+                <span>Espresso Strength: <strong id="strength-val">Medium (Double)</strong></span>
+                <div class="strength-track"><div class="strength-bar" id="strength-bar" style="width: 50%;"></div></div>
+              </div>
+            </div>
+            
+            <div class="brew-controls">
+              <!-- Base Selector -->
+              <div class="control-group">
+                <h3>1. Select Base</h3>
+                <div class="customizer-options" data-group="base">
+                  <label class="option-card active">
+                    <input type="radio" name="brew-base" value="espresso" checked>
+                    <span class="icon">☕</span>
+                    <span class="label">Espresso</span>
+                    <span class="price">+₹120</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="brew-base" value="matcha">
+                    <span class="icon">🍵</span>
+                    <span class="label">Matcha</span>
+                    <span class="price">+₹140</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="brew-base" value="taro">
+                    <span class="icon">🍠</span>
+                    <span class="label">Taro Latte</span>
+                    <span class="price">+₹150</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="brew-base" value="cocoa">
+                    <span class="icon">🍫</span>
+                    <span class="label">Dark Cocoa</span>
+                    <span class="price">+₹130</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Cup Size Selector -->
+              <div class="control-group">
+                <h3>2. Choose Cup Size</h3>
+                <div class="customizer-options inline" data-group="size">
+                  <label class="option-btn">
+                    <input type="radio" name="brew-size" value="solo">
+                    <span>Solo (8oz)</span>
+                  </label>
+                  <label class="option-btn active">
+                    <input type="radio" name="brew-size" value="grande" checked>
+                    <span>Grande (12oz) · +₹30</span>
+                  </label>
+                  <label class="option-btn">
+                    <input type="radio" name="brew-size" value="supremo">
+                    <span>Supremo (16oz) · +₹50</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Milk Options -->
+              <div class="control-group">
+                <h3>3. Dairy & Milk Alternative</h3>
+                <div class="customizer-options" data-group="milk">
+                  <label class="option-card active">
+                    <input type="radio" name="brew-milk" value="whole" checked>
+                    <span class="label">Whole Milk</span>
+                    <span class="price">Free</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="brew-milk" value="oat">
+                    <span class="label">Oat Milk</span>
+                    <span class="price">+₹30</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="brew-milk" value="almond">
+                    <span class="label">Almond Milk</span>
+                    <span class="price">+₹35</span>
+                  </label>
+                  <label class="option-card">
+                    <input type="radio" name="brew-milk" value="soy">
+                    <span class="label">Soy Milk</span>
+                    <span class="price">+₹25</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Advanced customization sliders (Strength & Temp) -->
+              <div class="control-group">
+                <h3>4. Brew Parameters</h3>
+                <div class="slider-parameter">
+                  <div class="parameter-labels">
+                    <span>Espresso Strength</span>
+                    <span id="label-strength-val">Double (2 shots)</span>
+                  </div>
+                  <input type="range" id="param-strength" min="1" max="4" value="2" class="slider-input">
+                </div>
+                <div class="slider-parameter" style="margin-top:16px;">
+                  <div class="parameter-labels">
+                    <span>Brew Temperature</span>
+                    <span id="label-temp-val">Hot (85°C)</span>
+                  </div>
+                  <input type="range" id="param-temp" min="1" max="3" value="2" class="slider-input">
+                </div>
+              </div>
+
+              <!-- Add Toppings -->
+              <div class="control-group">
+                <h3>5. Add Toppings</h3>
+                <div class="customizer-options" data-group="toppings">
+                  <label class="option-card checkbox">
+                    <input type="checkbox" name="brew-toppings" value="cream">
+                    <span class="label">Whipped Cream</span>
+                    <span class="price">+₹20</span>
+                  </label>
+                  <label class="option-card checkbox">
+                    <input type="checkbox" name="brew-toppings" value="caramel">
+                    <span class="label">Caramel Drizzle</span>
+                    <span class="price">+₹15</span>
+                  </label>
+                  <label class="option-card checkbox">
+                    <input type="checkbox" name="brew-toppings" value="shavings">
+                    <span class="label">Choco Shavings</span>
+                    <span class="price">+₹15</span>
+                  </label>
+                  <label class="option-card checkbox">
+                    <input type="checkbox" name="brew-toppings" value="cinnamon">
+                    <span class="label">Cinnamon Powder</span>
+                    <span class="price">+₹5</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Action Card -->
+              <div class="brew-summary-card">
+                <div class="summary-details">
+                  <div class="name-input-wrapper">
+                    <label for="custom-brew-name">Name Your Brew</label>
+                    <div style="display:flex; gap:8px;">
+                      <input type="text" id="custom-brew-name" value="Signature Barista Special" placeholder="Aroma Blend...">
+                      <button type="button" id="btn-ai-name" class="btn-secondary sm" title="AI Generate Name"><i data-lucide="sparkles"></i></button>
+                    </div>
+                  </div>
+                  <div class="price-display">
+                    <span>Custom Brew Price</span>
+                    <strong id="customizer-price">₹150</strong>
+                  </div>
+                </div>
+                <div class="customizer-actions-row">
+                  <button type="button" class="btn-ghost" id="btn-save-favorite-brew" style="border-color:rgba(255,255,255,0.3); color:#fff8ec;"><i data-lucide="heart"></i> Save fav</button>
+                  <button class="btn-primary" id="add-custom-brew" style="flex:1;">
+                    <i data-lucide="shopping-cart"></i> Add to Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brew Master Minigame Challenge Panel -->
+          <div class="brew-container minigame-container-card hidden" id="brew-minigame-panel">
+            <div class="minigame-dashboard-grid">
+              <div class="minigame-details-card">
+                <h3><i data-lucide="award" style="color:var(--caramel); vertical-align:middle; display:inline-block; margin-right:6px;"></i> Brew Master Challenge</h3>
+                <p>Pull the perfect double shot to earn points! Grind beans to exactly 18.0g, then stop extraction between 25.0s and 30.0s.</p>
+                <div class="minigame-stats-row">
+                  <span class="game-stat-tag">High Score: <strong id="game-highscore">0 pts</strong></span>
+                  <span class="game-stat-tag">Attempts: <strong id="game-attempts">0</strong></span>
+                </div>
+              </div>
+              <div class="minigame-steps-indicator">
+                <div class="minigame-step-node active" id="game-step-node-1"><span>1</span> Grind Beans</div>
+                <div class="minigame-step-node" id="game-step-node-2"><span>2</span> Pull Espresso</div>
+                <div class="minigame-step-node" id="game-step-node-3"><span>3</span> Grade Crema</div>
+              </div>
+            </div>
+
+            <div class="minigame-play-area">
+              <!-- Left Column: Visual feedback -->
+              <div class="minigame-visual-pane">
+                <!-- Grinder Interface -->
+                <div class="minigame-visual-view" id="minigame-grinder-view">
+                  <div class="hopper-jar">
+                    <span class="jar-beans">🪵 🪵 🪵</span>
+                    <span class="jar-label">Premium Arabica</span>
+                  </div>
+                  <div class="grind-shute">
+                    <div class="grind-stream-particles" id="grind-particles"></div>
+                  </div>
+                  <div class="portafilter-visual">
+                    <div class="filter-basket">
+                      <div class="filter-fill" id="portafilter-fill" style="height:0%;"></div>
+                    </div>
+                    <div class="filter-handle"></div>
+                  </div>
+                  <div class="scale-visual">
+                    <div class="scale-readout"><strong id="grind-weight">0.0</strong><span class="scale-unit">g</span></div>
+                    <div class="scale-target">Target: 18.0g (±0.2)</div>
+                  </div>
+                </div>
+
+                <!-- Extraction Interface -->
+                <div class="minigame-visual-view hidden" id="minigame-extraction-view">
+                  <div class="espresso-grouphead">
+                    <div class="group-spout">
+                      <div class="espresso-liquid-stream" id="espresso-liquid-stream"></div>
+                    </div>
+                  </div>
+                  <div class="extraction-beaker-box">
+                    <div class="beaker-glass">
+                      <div class="beaker-liquid" id="beaker-liquid" style="height:0%;">
+                        <div class="beaker-crema-foam" id="beaker-crema-foam" style="height:0%;"></div>
+                      </div>
+                    </div>
+                    <div class="beaker-marks">
+                      <span>— 60ml</span>
+                      <span>— 40ml</span>
+                      <span>— 20ml</span>
+                    </div>
+                  </div>
+                  <div class="extraction-timer-box">
+                    <div class="timer-readout" id="extraction-timer">0.00s</div>
+                    <div class="pressure-gauge-mini">
+                      <div class="pressure-needle-container">
+                        <div class="pressure-needle-arm" id="pressure-needle"></div>
+                      </div>
+                      <span class="gauge-center"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Result Score Summary Card -->
+                <div class="minigame-visual-view hidden" id="minigame-result-view">
+                  <div class="score-card-badge" id="score-grade-badge">GOLDEN SHOT</div>
+                  <div class="score-details-list">
+                    <div class="score-line"><span>Grind Weight Accuracy</span><strong id="res-grind-weight">18.0g (100%)</strong></div>
+                    <div class="score-line"><span>Extraction Time</span><strong id="res-extract-time">27.4s (100%)</strong></div>
+                    <div class="score-line total"><span>Overall Score</span><strong id="res-overall-score">98 / 100</strong></div>
+                  </div>
+                  <div class="score-archetype-msg" id="res-rating-desc">Beautiful rich crema, balanced acidity, and sweet caramel notes. Perfect extraction!</div>
+                </div>
+              </div>
+
+              <!-- Right Column: Interactive Buttons & prompts -->
+              <div class="minigame-controls-pane">
+                <div class="minigame-control-stage" id="control-stage-1">
+                  <h4>Stage 1: Grinding</h4>
+                  <p class="control-help-text">Click and hold the button below to start grinding beans. Release it as close to <strong>18.0g</strong> as possible. Don't overfill it!</p>
+                  <button type="button" class="btn-primary minigame-main-btn" id="btn-grind-hold">Hold to Grind Beans</button>
+                </div>
+
+                <div class="minigame-control-stage hidden" id="control-stage-2">
+                  <h4>Stage 2: Extraction</h4>
+                  <p class="control-help-text">Press "Start Extraction" to run hot water. Watch the timer and click "Stop Extraction" in the sweet spot between **25.0 and 30.0 seconds**!</p>
+                  <button type="button" class="btn-primary minigame-main-btn" id="btn-extract-trigger">Start Extraction</button>
+                </div>
+
+                <div class="minigame-control-stage hidden" id="control-stage-3">
+                  <h4>Stage 3: Evaluation</h4>
+                  <p class="control-help-text" id="evaluation-feedback-text">Evaluating your shot parameters...</p>
+                  <div class="minigame-reward-card hidden" id="minigame-reward-card">
+                    <div class="reward-title">🎁 Reward Unlocked!</div>
+                    <p>You earned <strong>+15 Loyalty Points</strong> and a discount coupon!</p>
+                    <div class="reward-coupon-display">
+                      <span class="coupon-code">GOLDENCREMA</span>
+                      <span class="coupon-desc">12% OFF on Checkout</span>
+                    </div>
+                  </div>
+                  <button type="button" class="btn-primary minigame-main-btn" id="btn-restart-game-challenge">Brew Another Shot</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Seeding Coffee Quiz Banner -->
+          <div class="personality-banner-card">
+            <div class="personality-text">
+              <h3><i data-lucide="sparkles" style="color:var(--caramel);"></i> Discover Your Coffee Persona</h3>
+              <p>Answer 3 quick sensory questions to find your ultimate barista archetype & pairing.</p>
+            </div>
+            <button class="btn-secondary" id="btn-start-quiz"><i data-lucide="help-circle"></i> Start Archetype Quiz</button>
+          </div>
+        </section>
+
+        <!-- BOOK TABLE (Interactive Reservation) -->
+        <section id="book-table" class="page">
+          <div class="section-header">
+            <h2 class="page-title">Reserve a Table</h2>
+            <p class="section-subtitle">Find your favorite spot. Book in advance for work, dates, or small gatherings.</p>
+          </div>
+          
+          <div class="booking-container">
+            <!-- Seating Layout Map -->
+            <div class="floorplan-card">
+              <div class="floorplan-header">
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <h3>Select Your Table</h3>
+                  <div class="live-occupancy-container">
+                    <span class="occupancy-label">Live Traffic:</span>
+                    <strong id="live-occupancy-label">62% [Busy]</strong>
+                    <div class="occupancy-indicator-bar-bg"><div class="occupancy-indicator-fill" id="occupancy-indicator-fill" style="width: 62%;"></div></div>
+                  </div>
+                </div>
+                <div class="floorplan-legend">
+                  <div><span class="legend-dot available"></span> Available</div>
+                  <div><span class="legend-dot selected"></span> Selected</div>
+                  <div><span class="legend-dot booked"></span> Booked</div>
+                </div>
+              </div>
+              
+              <div class="floorplan-map" id="seating-map">
+                <!-- Espresso Bar (Zone 1) -->
+                <div class="floorplan-zone zone-bar" data-zone="bar">
+                  <div class="zone-label">Espresso Bar</div>
+                  <div class="tables-row">
+                    <button class="table-node stool" data-table="B1" title="Bar Stool 1 (1 guest)">B1</button>
+                    <button class="table-node stool" data-table="B2" title="Bar Stool 2 (1 guest)">B2</button>
+                    <button class="table-node stool" data-table="B3" title="Bar Stool 3 (1 guest)">B3</button>
+                    <button class="table-node stool" data-table="B4" title="Bar Stool 4 (1 guest)">B4</button>
+                  </div>
+                </div>
+                
+                <!-- Cozy Fireplace (Zone 2) -->
+                <div class="floorplan-zone zone-fireplace" data-zone="fireplace">
+                  <div class="zone-label">Cozy Fireplace</div>
+                  <div class="tables-grid">
+                    <button class="table-node lounge" data-table="F1" title="Lounge Table 1 (2 guests)">F1</button>
+                    <button class="table-node lounge" data-table="F2" title="Lounge Table 2 (4 guests)">F2</button>
+                  </div>
+                </div>
+                
+                <!-- Sunlit Window (Zone 3) -->
+                <div class="floorplan-zone zone-window" data-zone="window">
+                  <div class="zone-label">Window Side</div>
+                  <div class="tables-grid">
+                    <button class="table-node standard" data-table="W1" title="Window Table 1 (2 guests)">W1</button>
+                    <button class="table-node standard" data-table="W2" title="Window Table 2 (2 guests)">W2</button>
+                    <button class="table-node standard" data-table="W3" title="Window Table 3 (4 guests)">W3</button>
+                  </div>
+                </div>
+                
+                <!-- Outdoor Garden (Zone 4) -->
+                <div class="floorplan-zone zone-garden" data-zone="garden">
+                  <div class="zone-label">Outdoor Garden</div>
+                  <div class="tables-grid">
+                    <button class="table-node garden" data-table="G1" title="Garden Table 1 (4 guests)">G1</button>
+                    <button class="table-node garden" data-table="G2" title="Garden Table 2 (6 guests)">G2</button>
+                    <button class="table-node garden" data-table="G3" title="Garden Table 3 (2 guests)">G3</button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="selected-table-info" id="table-info-box">
+                <div class="table-info-flex-wrapper">
+                  <div class="table-info-text-section">
+                    Selected Table: <strong id="selected-table-name">None</strong> <span id="selected-table-zone-badge" class="zone-badge hidden">N/A</span>
+                  </div>
+                  <!-- Seat layout preview canvas/svg -->
+                  <div class="table-preview-pane hidden" id="table-preview-pane">
+                    <svg viewBox="0 0 100 100" id="table-preview-svg" width="64" height="64" style="display:block; overflow:visible;">
+                      <!-- Filled dynamically -->
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Reservation Form -->
+            <div class="booking-form-card">
+              <form id="reservation-form">
+                <h3>Reservation Details</h3>
+                
+                <div class="form-row">
+                  <label>
+                    <span>Date</span>
+                    <input type="date" id="booking-date" required>
+                  </label>
+                  <label>
+                    <span>Time Slot</span>
+                    <select id="booking-time" required>
+                      <option value="" disabled selected>Select a slot</option>
+                      <option value="08:00 - 10:00">Morning Coffee (8 AM - 10 AM)</option>
+                      <option value="10:00 - 12:00">Brunch Hours (10 AM - 12 PM)</option>
+                      <option value="12:00 - 14:00">Afternoon Blend (12 PM - 2 PM)</option>
+                      <option value="14:00 - 17:00">Afternoon Chill (2 PM - 5 PM)</option>
+                      <option value="17:00 - 19:00">Sunset Lounge (5 PM - 7 PM)</option>
+                      <option value="19:00 - 22:00">Evening Roast (7 PM - 10 PM)</option>
+                    </select>
+                  </label>
+                </div>
+                
+                <div class="form-row">
+                  <label>
+                    <span>Guests</span>
+                    <input type="number" id="booking-guests" min="1" max="8" value="2" required>
+                  </label>
+                  <label>
+                    <span>Occasion (Optional)</span>
+                    <select id="booking-occasion">
+                      <option value="casual" selected>Casual Hangout</option>
+                      <option value="work">Co-working / Study</option>
+                      <option value="date">Date Night</option>
+                      <option value="birthday">Birthday / Celebration</option>
+                    </select>
+                  </label>
+                </div>
+
+                <!-- Add-on options -->
+                <div class="form-row" style="margin-bottom: 12px;">
+                  <label>
+                    <span>Zone Decor Add-on</span>
+                    <select id="booking-decor">
+                      <option value="none" selected>No special setup (Standard)</option>
+                      <option value="anniversary">Anniversary Setup (Roses & Candles) (+₹300)</option>
+                      <option value="birthday">Birthday Kit (Balloons & Party hats) (+₹250)</option>
+                      <option value="business">Co-working Bundle (Extension cords & quiet lights) (+₹100)</option>
+                    </select>
+                  </label>
+                </div>
+                
+                <label>
+                  <span>Special Notes</span>
+                  <textarea id="booking-notes" rows="2" placeholder="Need a power outlet? Wheelchair access? Let us know here..."></textarea>
+                </label>
+                
+                <div class="booking-summary" id="booking-summary">
+                  <h4>Reservation Summary</h4>
+                  <p id="booking-summary-text">Select a table from the seating map and fill out details.</p>
+                </div>
+                
+                <button type="submit" class="btn-primary wide" id="submit-booking">
+                  <i data-lucide="check-circle"></i> Confirm Reservation
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page">
+          <h2 class="page-title">Your Dashboard</h2>
+          
+          <div class="dashboard-grid">
+            <!-- Active Order Tracker Card (Dashboard widget) -->
+            <div class="dash-card active-order-card hidden" id="dash-active-order">
+              <div class="active-order-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid rgba(255,248,236,0.1); padding-bottom:10px;">
+                <h3 style="margin:0; font-size:1.15rem; color:#fff8ec; display:flex; align-items:center; gap:8px;">
+                  <span class="active-order-icon-spin" style="display:inline-block;">☕</span> Order is Brewing
+                </h3>
+                <span class="active-order-badge" id="dash-active-order-status" style="background:var(--caramel); color:#fff8ec; padding:3px 8px; border-radius:4px; font-size:0.75rem; font-weight:600; text-transform:uppercase;">In Progress</span>
+              </div>
+              <div class="active-order-body">
+                <p id="dash-active-order-items" style="font-size:0.85rem; color:var(--muted); margin-bottom:15px;"></p>
+                <div class="active-order-progress-container" style="margin-bottom:15px;">
+                  <div class="active-order-progress-label" style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:6px;">
+                    <span id="dash-active-order-step-name" style="font-weight:500;">Grinding beans...</span>
+                    <span id="dash-active-order-time-left" style="font-family:monospace; color:var(--caramel); font-weight:600;">00:00</span>
+                  </div>
+                  <div class="active-order-progress-bar-wrapper" style="width:100%; height:8px; background:rgba(255,248,236,0.1); border-radius:4px; overflow:hidden;">
+                    <div class="active-order-progress-bar" id="dash-active-order-progress" style="width:0%; height:100%; background:linear-gradient(90deg, var(--coffee-2), var(--caramel)); transition: width 0.5s ease-out;"></div>
+                  </div>
+                </div>
+                <button class="btn-primary btn-sm" id="btn-view-live-tracker" style="width:100%; justify-content:center;">Open Live Interactive Tracker</button>
+              </div>
+            </div>
+
+            <!-- Loyalty Progress Card -->
+            <div class="dash-card loyalty-card">
+              <div class="loyalty-header">
+                <div>
+                  <h3>Aroma Rewards</h3>
+                  <p class="loyalty-status-level" id="loyalty-tier">Bronze Tier Member</p>
+                </div>
+                <div class="tier-badge-icon" id="tier-badge-icon">☕</div>
+              </div>
+              <div class="points-circle-container">
+                <!-- SVG Progress Ring -->
+                <div class="progress-ring-box">
+                  <svg class="progress-svg" viewBox="0 0 120 120" width="130" height="130">
+                    <circle class="progress-circle-bg" cx="60" cy="60" r="50"></circle>
+                    <circle class="progress-circle-bar" id="loyalty-progress-ring" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
+                  </svg>
+                  <div class="progress-ring-text">
+                    <span class="points-value" id="loyalty-points">0</span>
+                    <span class="points-label">Points</span>
+                  </div>
+                </div>
+              </div>
+              <div class="loyalty-progress-container">
+                <div class="progress-bar-label">
+                  <span>Next Free Brew (200 pts)</span>
+                  <span id="progress-percent">0%</span>
+                </div>
+              </div>
+              <div class="loyalty-info-footer">
+                <p>Earn 10 points for every ₹100 spent. Redemeable during checkout.</p>
+              </div>
+            </div>
+            
+            <!-- User Stats & Info -->
+            <div class="dash-card profile-info-card">
+              <div class="user-profile-header">
+                <!-- Image avatar with local upload option -->
+                <div class="avatar-wrapper" title="Click to upload profile photo">
+                  <input type="file" id="user-avatar-upload" class="hidden" accept="image/*">
+                  <div class="user-avatar" id="dash-avatar">U</div>
+                </div>
+                <div class="user-meta" style="flex:1;">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                    <div>
+                      <h3 id="dash-username">User Name</h3>
+                      <p id="dash-email">email@example.com</p>
+                    </div>
+                    <button class="icon-btn sm" id="btn-edit-profile-toggle" title="Edit Profile Details"><i data-lucide="edit-3" style="width:14px;height:14px;"></i></button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Editable details block -->
+              <form id="edit-profile-form" class="edit-profile-form hidden">
+                <div class="form-row">
+                  <input type="text" id="edit-profile-name" required placeholder="Display Name">
+                  <button type="submit" class="btn-primary btn-sm">Save</button>
+                </div>
+              </form>
+
+              <div class="user-stats-grid">
+                <div class="user-stat">
+                  <strong id="stat-orders">0</strong>
+                  <span>Total Orders</span>
+                </div>
+                <div class="user-stat">
+                  <strong id="stat-spend">₹0</strong>
+                  <span>Total Spent</span>
+                </div>
+                <div class="user-stat">
+                  <strong id="stat-bookings">0</strong>
+                  <span>Active Bookings</span>
+                </div>
+              </div>
+              <div class="loyalty-benefits-box">
+                <h4><i data-lucide="sparkles"></i> Tier Benefits</h4>
+                <ul id="tier-benefits-list">
+                  <li>Earn points on checkout</li>
+                  <li>Access to Brew Lab custom orders</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Visual SVG Spending Analytics Chart -->
+            <div class="dash-card chart-card">
+              <h3>Monthly Spending Analytics</h3>
+              <div class="chart-container" id="spending-chart-box">
+                <!-- Pure SVG line/bar chart inserted programmatically -->
+              </div>
+            </div>
+
+            <!-- Favorite Drinks Analytic Radar -->
+            <div class="dash-card chart-card">
+              <h3>Reward Redemption History</h3>
+              <div class="redemption-history scrollable" id="reward-history-box" style="font-size:0.85rem; max-height:160px; overflow-y:auto;">
+                <p class="empty-msg" style="padding:10px 0;">No reward coupons redeemed yet.</p>
+              </div>
+            </div>
+            
+            <!-- Table Bookings -->
+            <div class="dash-card bookings-list-card">
+              <h3>Active Bookings</h3>
+              <div class="bookings-list scrollable" id="dash-bookings-list">
+                <div class="empty-msg">
+                  <i data-lucide="calendar"></i>
+                  <p>No active reservations. Find your corner table!</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Order History -->
+            <div class="dash-card orders-list-card">
+              <h3>Order History</h3>
+              <div class="orders-list scrollable" id="dash-orders-list">
+                <div class="empty-msg">
+                  <i data-lucide="clock"></i>
+                  <p>No order history found. Visit the menu to place your first order!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FEEDBACK & RATINGS -->
+        <section id="feedback" class="page">
+          <div class="feedback-header">
+            <h2 class="page-title">Guest Feedback & Ratings</h2>
+            <p class="page-subtitle">Share your coffee experience with us. Submit feedback to earn <span class="loyalty-highlight" style="color: var(--caramel); font-weight: 600;">+10 Loyalty Points</span>!</p>
+          </div>
+
+          <div class="feedback-grid">
+            <!-- Left Column: Submit Feedback Form -->
+            <div class="glass-panel feedback-form-panel">
+              <h3>Share Your Thoughts</h3>
+              <form id="feedback-form" class="feedback-form">
+                <!-- Star Rating Selector -->
+                <div class="form-group">
+                  <label class="rating-label">Overall Rating</label>
+                  <div class="rating-stars-input" id="rating-stars-input">
+                    <i data-lucide="star" class="star-icon" data-val="1"></i>
+                    <i data-lucide="star" class="star-icon" data-val="2"></i>
+                    <i data-lucide="star" class="star-icon" data-val="3"></i>
+                    <i data-lucide="star" class="star-icon" data-val="4"></i>
+                    <i data-lucide="star" class="star-icon" data-val="5"></i>
+                  </div>
+                  <span class="rating-helper-text" id="rating-helper-text">Select your rating</span>
+                </div>
+
+                <!-- Category Chips -->
+                <div class="form-group">
+                  <label class="rating-label">What did you love most?</label>
+                  <div class="feedback-chips" id="feedback-chips">
+                    <button type="button" class="chip-btn" data-chip="Taste">☕ Taste</button>
+                    <button type="button" class="chip-btn" data-chip="Service">⚡ Service</button>
+                    <button type="button" class="chip-btn" data-chip="Ambiance">✨ Ambiance</button>
+                    <button type="button" class="chip-btn" data-chip="Value">🏷️ Value</button>
+                  </div>
+                </div>
+
+                <!-- Reviewer Name -->
+                <div class="form-group">
+                  <label for="feedback-name" class="rating-label">Your Name</label>
+                  <input type="text" id="feedback-name" placeholder="Enter your name" class="feedback-input" required>
+                </div>
+
+                <!-- Comments -->
+                <div class="form-group">
+                  <label for="feedback-comment" class="rating-label">Your Review</label>
+                  <textarea id="feedback-comment" rows="4" placeholder="How was your coffee? Tell us about your visit..." class="feedback-textarea" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary btn-submit-feedback">
+                  <span>Submit Review</span>
+                  <i data-lucide="send" style="width:16px;height:16px;"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- Right Column: Analytics & Reviews Stream -->
+            <div class="feedback-stream-panel">
+              <!-- Analytics Card -->
+              <div class="glass-panel feedback-analytics-card">
+                <div class="analytics-main-stats">
+                  <div class="average-rating-container">
+                    <span class="avg-rating-val" id="avg-rating-val">0.0</span>
+                    <div class="avg-stars-container" id="avg-stars-container">
+                      <!-- Dynamically rendered rating stars -->
+                    </div>
+                    <span class="total-reviews-count" id="total-reviews-count">Based on 0 reviews</span>
+                  </div>
+
+                  <div class="sentiment-box">
+                    <div class="sentiment-circle">
+                      <svg viewBox="0 0 36 36" class="circular-chart caramel">
+                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle" id="sentiment-gauge-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                      </svg>
+                      <div class="sentiment-percentage" id="sentiment-percent">0%</div>
+                    </div>
+                    <span class="sentiment-label">Positive Sentiment</span>
+                  </div>
+                </div>
+
+                <!-- Percentage Bars -->
+                <div class="rating-distribution-container">
+                  <div class="dist-row">
+                    <span class="dist-star-label">5 ★</span>
+                    <div class="dist-bar-bg"><div class="dist-bar-fill" id="dist-bar-5" style="width: 0%;"></div></div>
+                    <span class="dist-pct-label" id="dist-pct-5">0%</span>
+                  </div>
+                  <div class="dist-row">
+                    <span class="dist-star-label">4 ★</span>
+                    <div class="dist-bar-bg"><div class="dist-bar-fill" id="dist-bar-4" style="width: 0%;"></div></div>
+                    <span class="dist-pct-label" id="dist-pct-4">0%</span>
+                  </div>
+                  <div class="dist-row">
+                    <span class="dist-star-label">3 ★</span>
+                    <div class="dist-bar-bg"><div class="dist-bar-fill" id="dist-bar-3" style="width: 0%;"></div></div>
+                    <span class="dist-pct-label" id="dist-pct-3">0%</span>
+                  </div>
+                  <div class="dist-row">
+                    <span class="dist-star-label">2 ★</span>
+                    <div class="dist-bar-bg"><div class="dist-bar-fill" id="dist-bar-2" style="width: 0%;"></div></div>
+                    <span class="dist-pct-label" id="dist-pct-2">0%</span>
+                  </div>
+                  <div class="dist-row">
+                    <span class="dist-star-label">1 ★</span>
+                    <div class="dist-bar-bg"><div class="dist-bar-fill" id="dist-bar-1" style="width: 0%;"></div></div>
+                    <span class="dist-pct-label" id="dist-pct-1">0%</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stream Filter Tabs & List -->
+              <div class="feedback-list-container">
+                <div class="feedback-filters">
+                  <button type="button" class="filter-tab active" data-filter="all">All Reviews</button>
+                  <button type="button" class="filter-tab" data-filter="5">5 ★ Only</button>
+                  <button type="button" class="filter-tab" data-filter="4">4 ★ Only</button>
+                  <button type="button" class="filter-tab" data-filter="3">3 ★ & Under</button>
+                </div>
+
+                <div class="reviews-stream scrollable" id="reviews-stream">
+                  <!-- Review Cards will render dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN PORTAL -->
+        <section id="admin-portal" class="page">
+          <div class="admin-header">
+            <h2 class="page-title">Management Portal</h2>
+            <span class="badge-admin">Manager Access</span>
+          </div>
+          
+          <div class="admin-stats-strip">
+            <div class="admin-stat-card">
+              <span class="stat-icon">📈</span>
+              <div class="stat-vals">
+                <strong id="admin-stat-revenue">₹0</strong>
+                <span>Simulated Revenue</span>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <span class="stat-icon">🪑</span>
+              <div class="stat-vals">
+                <strong id="admin-stat-bookings">0</strong>
+                <span>Active Bookings</span>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <span class="stat-icon">☕</span>
+              <div class="stat-vals">
+                <strong id="admin-stat-sold">0</strong>
+                <span>Brews Prepared</span>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <span class="stat-icon">📦</span>
+              <div class="stat-vals">
+                <strong id="admin-stat-inventory">94%</strong>
+                <span>Beans Level</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-grid">
+            <!-- Manage Menu Items Panel -->
+            <div class="admin-card">
+              <div class="card-header">
+                <h3>Manage Menu Items</h3>
+                <button class="btn-primary" id="btn-add-item-form-toggle" style="padding:6px 14px; font-size:0.8rem;"><i data-lucide="plus"></i> Create</button>
+              </div>
+              
+              <!-- Add new item form -->
+              <form id="add-menu-item-form" class="admin-form-panel hidden">
+                <h4>Create New Menu Item</h4>
+                <div class="form-row">
+                  <label>
+                    <span>Item Name</span>
+                    <input type="text" id="new-item-name" required placeholder="Caramel Macchiato">
+                  </label>
+                  <label>
+                    <span>Category</span>
+                    <select id="new-item-tag" required>
+                      <option value="Coffee">Coffee</option>
+                      <option value="Dessert">Dessert</option>
+                      <option value="Snack">Snack</option>
+                      <option value="Mains">Mains</option>
+                      <option value="Cooler">Cooler</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <label>
+                    <span>Price (₹)</span>
+                    <input type="number" id="new-item-price" required min="10" placeholder="220">
+                  </label>
+                  <label>
+                    <span>Image URL</span>
+                    <input type="url" id="new-item-img" placeholder="Unsplash URL...">
+                  </label>
+                </div>
+                <label>
+                  <span>Description</span>
+                  <textarea id="new-item-desc" rows="2" placeholder="Freshly extracted espresso with salted caramel flavor..."></textarea>
+                </label>
+                <div class="form-row" style="margin-bottom:12px; gap:20px;">
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="new-item-veg" checked>
+                    <span class="checkmark"></span>
+                    <span class="cb-label">🌿 Vegetarian</span>
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="new-item-popular">
+                    <span class="checkmark"></span>
+                    <span class="cb-label">★ Popular</span>
+                  </label>
+                </div>
+                <button type="submit" class="btn-primary wide">Add Item to Menu</button>
+              </form>
+
+              <div class="admin-menu-list scrollable" id="admin-menu-list" style="margin-top:16px; max-height: 380px;">
+                <!-- Menu list editable -->
+              </div>
+            </div>
+            
+            <!-- Reservations List Panel -->
+            <div class="admin-card">
+              <h3>Customer Table Bookings</h3>
+              <div class="admin-bookings-list scrollable" id="admin-bookings-list" style="margin-top:16px; max-height: 480px;">
+                <!-- Booking list with status control -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery" class="page">
+          <h2 class="page-title">Inside the Cafe</h2>
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="page">
+          <h2 class="page-title">Find Us</h2>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <span class="ci">📞</span>
+              <h3>Call</h3>
+              <p>+91 98765 43210</p>
+            </div>
+            <div class="contact-card">
+              <span class="ci">✉️</span>
+              <h3>Email</h3>
+              <p>hello@cafearoma.com</p>
+            </div>
+            <div class="contact-card">
+              <span class="ci">📍</span>
+              <h3>Address</h3>
+              <p>21 Linden Lane,<br/>Old Quarter, Pune 411001</p>
+            </div>
+            <div class="contact-card">
+              <span class="ci">🕒</span>
+              <h3>Hours</h3>
+              <p>Mon–Sun · 7:00 am – 11:00 pm</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+          <p>© <span id="year"></span> Cafe Aroma · Brewed with care in Pune.</p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =============== CART SIDE DRAWER (Overlay Drawer) =============== -->
+    <div id="cart-drawer" class="cart-drawer hidden">
+      <div class="cart-drawer-backdrop" id="cart-drawer-close-bg"></div>
+      <div class="cart-drawer-card glass-panel">
+        <div class="cart-drawer-header">
+          <h3><i data-lucide="shopping-cart" style="width:20px;height:20px;"></i> Your Cart</h3>
+          <button class="icon-btn sm" id="cart-drawer-close"><i data-lucide="x"></i></button>
+        </div>
+        
+        <div class="cart-drawer-body">
+          <div id="cart-empty-state" class="cart-empty">
+            <p>Your cart is feeling lonely.</p>
+            <button class="btn-primary" id="cart-drawer-shop-btn">Pick something warm</button>
+          </div>
+          
+          <div id="cart-wrap-drawer" class="cart-wrap-drawer hidden">
+            <div class="cart-items" id="cart-items-drawer"></div>
+            
+            <div class="cart-drawer-summary">
+              <div class="summary-row"><span>Subtotal</span><strong id="sum-sub">₹0</strong></div>
+              
+              <!-- Coupon Area -->
+              <div class="coupon-section">
+                <label for="coupon-code">Promo Code</label>
+                <div class="coupon-input-wrap">
+                  <input type="text" id="coupon-code" placeholder="e.g. AROMA10" autocomplete="off" />
+                  <button type="button" id="apply-coupon-btn" class="btn-secondary">Apply</button>
+                </div>
+                <div class="coupon-status-msg" id="coupon-msg"></div>
+              </div>
+
+              <!-- Loyalty Rewards Option -->
+              <div class="loyalty-redeem-section hidden" id="loyalty-redeem-box">
+                <label class="checkbox-container">
+                  <input type="checkbox" id="redeem-points-cb">
+                  <span class="checkmark"></span>
+                  <span class="cb-label">Redeem <span id="redeemable-points-amount">0</span> points (save <span id="redeem-savings-value">₹0</span>)</span>
+                </label>
+              </div>
+
+              <div class="summary-row text-discount hidden" id="discount-summary-row">
+                <span>Discount</span><strong id="sum-discount">-₹0</strong>
+              </div>
+              
+              <!-- Dine in vs Pickup selector -->
+              <div class="service-selector">
+                <label>Order Type</label>
+                <div class="service-tabs">
+                  <button type="button" class="service-tab active" data-type="pickup">🚶 Pickup</button>
+                  <button type="button" class="service-tab" data-type="dinein">🍽️ Dine-in</button>
+                </div>
+              </div>
+              
+              <div class="delivery-eta-box" id="eta-box">
+                <i data-lucide="clock" style="width:14px;height:14px;color:var(--caramel);"></i>
+                <span id="eta-text">Ready in 10-15 mins (Pickup)</span>
+              </div>
+
+              <div class="summary-row"><span>Tax (5%)</span><strong id="sum-tax">₹0</strong></div>
+              <div class="summary-row total"><span>Total</span><strong id="sum-total">₹0</strong></div>
+              <button class="btn-primary wide" id="checkout-btn">Place Order</button>
+              <button class="btn-ghost wide" id="clear-cart" style="margin-top:8px;">Clear cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== MODAL: ITEM DETAILS =============== -->
+    <div id="item-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card">
+        <button class="modal-close" data-close><i data-lucide="x"></i></button>
+        <div class="modal-image" id="modal-image"></div>
+        <div class="modal-body">
+          <p class="modal-tag" id="modal-tag"></p>
+          <h3 id="modal-name"></h3>
+          <p class="modal-desc" id="modal-desc"></p>
+          
+          <!-- Additional Nutritional Metrics -->
+          <div class="modal-nutritional-metrics">
+            <div><strong>Calories</strong><span id="modal-cal">230 kcal</span></div>
+            <div><strong>Caffeine</strong><span id="modal-caff">120 mg</span></div>
+            <div><strong>Prep Time</strong><span id="modal-prep">5 mins</span></div>
+            <div><strong>Rating</strong><span id="modal-rating">★ 4.8</span></div>
+          </div>
+
+          <div class="modal-meta">
+            <div>
+              <h4>Ingredients</h4>
+              <ul id="modal-ingredients"></ul>
+            </div>
+            <div class="modal-price">
+              <span>Price</span>
+              <strong id="modal-price"></strong>
+            </div>
+          </div>
+          <button class="btn-primary wide" id="modal-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== MODAL: CHECKOUT & PAYMENT =============== -->
+    <div id="checkout-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card checkout-modal-card">
+        <button class="modal-close" data-close><i data-lucide="x"></i></button>
+        <div class="checkout-steps">
+          <!-- Step 1: Payment Method Selection -->
+          <div class="checkout-step active" id="step-payment">
+            <h3>Complete Your Order</h3>
+            <div class="checkout-summary-mini">
+              <div class="summary-line"><span>Items Subtotal</span><span id="chk-sub">₹0</span></div>
+              <div class="summary-line text-discount hidden" id="chk-discount-row"><span>Discount Applied</span><span id="chk-discount">-₹0</span></div>
+              <div class="summary-line"><span>Tax (5%)</span><span id="chk-tax">₹0</span></div>
+              <div class="summary-line total"><span>Total to Pay</span><span id="chk-total">₹0</span></div>
+            </div>
+            
+            <div class="payment-method-selector">
+              <h4>Choose Payment Method</h4>
+              <label class="payment-option active">
+                <input type="radio" name="payment-method" value="upi" checked>
+                <span class="icon">📱</span>
+                <span class="details">
+                  <strong>UPI Payment</strong>
+                  <span>Pay using any UPI app (GPay, PhonePe, Paytm)</span>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="card">
+                <span class="icon">💳</span>
+                <span class="details">
+                  <strong>Credit / Debit Card</strong>
+                  <span>Visa, MasterCard, RuPay accepted</span>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment-method" value="cod">
+                <span class="icon">💵</span>
+                <span class="details">
+                  <strong>Pay at Counter</strong>
+                  <span>Pay in cash or card upon pickup / dining in</span>
+                </span>
+              </label>
+            </div>
+            
+            <!-- UPI Details (Shown conditionally) -->
+            <div class="payment-details-panel" id="panel-upi">
+              <div class="upi-qr-wrapper">
+                <div class="mock-qr">
+                  <div class="qr-corners"></div>
+                  <span class="qr-icon">☕</span>
+                  <div class="qr-code-pattern"></div>
+                </div>
+                <div class="qr-instructions">
+                  <p>Scan this QR code with any UPI app to complete the transaction.</p>
+                  <code>cafearoma@paytm</code>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Card Details (Shown conditionally) -->
+            <div class="payment-details-panel hidden" id="panel-card">
+              <!-- Interactive Credit Card Visual Overlay -->
+              <div class="credit-card-wrapper">
+                <div class="credit-card" id="credit-card-preview">
+                  <!-- Front of Card -->
+                  <div class="card-face front">
+                    <div class="card-chip-brand">
+                      <div class="card-chip"></div>
+                      <div class="card-brand" id="card-preview-brand">Card</div>
+                    </div>
+                    <div class="card-number-preview" id="card-preview-num">•••• •••• •••• ••••</div>
+                    <div class="card-footer-preview">
+                      <div class="card-holder-info">
+                        <span class="card-label">Card Holder</span>
+                        <span class="card-val" id="card-preview-name">Cardholder Name</span>
+                      </div>
+                      <div class="card-expiry-info">
+                        <span class="card-label">Expires</span>
+                        <span class="card-val" id="card-preview-exp">MM/YY</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Back of Card -->
+                  <div class="card-face back">
+                    <div class="card-magnetic-stripe"></div>
+                    <div class="card-signature-cvv">
+                      <div class="card-signature"></div>
+                      <div class="card-cvv-preview" id="card-preview-cvv">•••</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-inputs">
+                <label>
+                  <span>Cardholder Name</span>
+                  <input type="text" placeholder="John Doe" id="cc-name" maxlength="25" autocomplete="off">
+                </label>
+                <label>
+                  <span>Card Number</span>
+                  <input type="text" placeholder="4111 2222 3333 4444" id="cc-num" maxlength="19" autocomplete="off">
+                </label>
+                <div class="form-row">
+                  <label>
+                    <span>Expiry Date</span>
+                    <input type="text" placeholder="MM/YY" id="cc-exp" maxlength="5" autocomplete="off">
+                  </label>
+                  <label>
+                    <span>CVV</span>
+                    <input type="password" placeholder="•••" id="cc-cvv" maxlength="3" autocomplete="off">
+                  </label>
+                </div>
+              </div>
+            </div>
+            
+            <button class="btn-primary wide" id="confirm-payment-btn">Place Order & Pay</button>
+          </div>
+
+          <!-- Step 1.5: Payment Processing Screen (Simulated Gateway) -->
+          <div class="checkout-step" id="step-processing">
+            <div class="processing-loader-container">
+              <div class="processing-spinner">
+                <div class="spinner-inner"></div>
+                <span class="lock-icon">🔒</span>
+              </div>
+              <h3>Verifying Transaction</h3>
+              <p class="processing-sub">Securing your payment session...</p>
+            </div>
+            
+            <div class="processing-terminal">
+              <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">Secured Gateway Log</span>
+              </div>
+              <div class="terminal-logs" id="processing-logs">
+                <!-- Live logs will be appended here -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- Step 2: Brewing Order Tracker -->
+          <div class="checkout-step" id="step-tracker">
+            <div class="tracker-header">
+              <div class="brewing-loader">
+                <div class="dripper">
+                  <div class="drop"></div>
+                </div>
+                <div class="cup-mini">
+                  <div class="steam-mini"></div>
+                </div>
+              </div>
+              <h3>We're preparing your brew!</h3>
+              <p>Your order has been received. Track its progress live below.</p>
+            </div>
+
+            <!-- Live Countdown and Progress Bar -->
+            <div class="tracker-progress-bar-container">
+              <div class="tracker-progress-bar-track">
+                <div class="tracker-progress-bar-fill" id="tracker-progress-fill"></div>
+              </div>
+              <div class="tracker-timer-display">
+                <span class="timer-icon">⏱️</span>
+                <span id="tracker-timer-text">00:00</span>
+                <span class="timer-speed-badge">5x speed</span>
+              </div>
+            </div>
+            
+            <div class="tracker-steps">
+              <div class="tracker-node active" data-step="1">
+                <span class="node-icon">📋</span>
+                <span class="node-label">Order Received</span>
+              </div>
+              <div class="tracker-node" data-step="2">
+                <span class="node-icon">🪵</span>
+                <span class="node-label">Grinding Beans</span>
+              </div>
+              <div class="tracker-node" data-step="3">
+                <span class="node-icon">☕</span>
+                <span class="node-label">Espresso Extraction</span>
+              </div>
+              <div class="tracker-node" data-step="4">
+                <span class="node-icon">🧁</span>
+                <span class="node-label">Ready for Pickup</span>
+              </div>
+            </div>
+            
+            <div class="tracker-receipt">
+              <h4>Digital Receipt</h4>
+              <div class="receipt-items" id="receipt-items-list">
+                <!-- Receipt details added programmatically -->
+              </div>
+              <div class="receipt-footer">
+                <div class="receipt-line"><span>Amount Paid</span><span id="receipt-paid">₹0</span></div>
+                <div class="receipt-line text-points"><span>Loyalty Points Gained</span><span id="receipt-points">+0 pts</span></div>
+              </div>
+            </div>
+            
+            <button class="btn-primary wide" id="tracker-close-btn" disabled>Waiting for order preparation...</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== MODAL: GOOGLE SIGN-IN SIMULATOR =============== -->
+    <div id="google-auth-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card google-auth-card">
+        <button class="modal-close" data-close><i data-lucide="x"></i></button>
+        <div class="google-auth-body">
+          <div class="google-logo">
+            <svg viewBox="0 0 24 24" width="24" height="24">
+              <path fill="#EA4335" d="M12 5.04c1.67 0 3.19.58 4.38 1.69l3.27-3.27C17.67 1.58 15.02 1 12 1 7.37 1 3.4 3.65 1.58 7.5l3.96 3.07C6.46 7.42 9.02 5.04 12 5.04z"/>
+              <path fill="#4285F4" d="M23.49 12.27c0-.81-.07-1.59-.2-2.36H12v4.51h6.46c-.29 1.48-1.14 2.73-2.4 3.58l3.76 2.91c2.2-2.03 3.67-5.01 3.67-8.64z"/>
+              <path fill="#FBBC05" d="M5.54 14.77C5.16 13.62 4.95 12.4 4.95 11.2s.21-2.42.59-3.57L1.58 4.56C.57 6.56 0 8.81 0 11.2s.57 4.64 1.58 6.64l3.96-3.07z"/>
+              <path fill="#34A853" d="M12 23c3.24 0 5.97-1.07 7.96-2.91l-3.76-2.91c-1.1.74-2.5 1.18-4.2 1.18-3.02 0-5.58-2.38-6.49-5.46L1.55 16C3.36 19.85 7.33 22.5 12 23z"/>
+            </svg>
+            <span>Sign in with Google</span>
+          </div>
+          <p>Choose an account to continue to <strong>Cafe Aroma</strong></p>
+          <div class="google-accounts-list">
+            <div class="google-account-row" data-email="aria.sharma@gmail.com" data-name="Aria Sharma">
+              <span class="acc-avatar">AS</span>
+              <div class="acc-info">
+                <strong>Aria Sharma</strong>
+                <span>aria.sharma@gmail.com</span>
+              </div>
+            </div>
+            <div class="google-account-row" data-email="rohan.dev@gmail.com" data-name="Rohan Dev">
+              <span class="acc-avatar">RD</span>
+              <div class="acc-info">
+                <strong>Rohan Dev</strong>
+                <span>rohan.dev@gmail.com</span>
+              </div>
+            </div>
+          </div>
+          <div class="google-auth-footer">
+            <span>To continue, Google will share your name, email address, and profile picture with Cafe Aroma.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== MODAL: COFFEE PERSONALITY QUIZ =============== -->
+    <div id="quiz-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card quiz-modal-card">
+        <button class="modal-close" data-close><i data-lucide="x"></i></button>
+        <div class="quiz-body">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress" style="width: 0%;"></div>
+          </div>
+          
+          <div class="quiz-question-container" id="quiz-question-box">
+            <!-- Questions loaded programmatically -->
+          </div>
+          
+          <div class="quiz-result-container hidden" id="quiz-result-box">
+            <span class="result-icon" id="quiz-result-icon">☕</span>
+            <h3 id="quiz-result-title">Midnight Espresso Soul</h3>
+            <p id="quiz-result-desc">You thrive in focused, quiet hours and value rich, uncompromised depth in your brew.</p>
+            <div class="quiz-result-pairing">
+              <strong>Our Pairing suggestion:</strong> <span id="quiz-result-drink">Solo Espresso shot & Walnut Brownie</span>
+            </div>
+            <button class="btn-primary wide" id="quiz-order-suggestion-btn">Add Pair to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== FLOATING ACTIVE ORDER WIDGET =============== -->
+    <div class="active-order-float hidden" id="active-order-float">
+      <div class="active-order-float-pill" id="active-order-float-pill" title="View live brewing tracker">
+        <span class="float-cup">☕</span>
+        <span class="float-timer" id="active-order-float-timer">00:00</span>
+      </div>
+    </div>
+
+    <!-- =============== FLOATING CHATBOT BARISTA =============== -->
+    <div class="chatbot-widget" id="chatbot-widget">
+      <button class="chatbot-toggle" id="chatbot-toggle" title="Chat with Barista AI">
+        <i data-lucide="message-square" class="chat-icon-open"></i>
+        <i data-lucide="x" class="chat-icon-close hidden"></i>
+      </button>
+      <div class="chatbot-window hidden" id="chatbot-window">
+        <div class="chatbot-header">
+          <div class="chatbot-barista-avatar">🤖</div>
+          <div class="chatbot-header-text">
+            <h4>Aroma AI Barista</h4>
+            <span>Mood & flavor analyzer</span>
+          </div>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+          <div class="chat-msg barista">
+            Hello! I'm your digital barista. ☕ Tell me how you're feeling (e.g. tired, sweet, relaxed) or what you crave, and I'll recommend the perfect cup!
+          </div>
+        </div>
+        <form class="chatbot-input-area" id="chatbot-form">
+          <input type="text" id="chatbot-input" placeholder="Type your mood or flavor..." autocomplete="off">
+          <button type="submit" id="chatbot-send-btn"><i data-lucide="send"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <!-- =============== LIGHTBOX =============== -->
+    <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+      <button class="lightbox-close" data-close><i data-lucide="x"></i></button>
+      <img id="lightbox-img" alt="Cafe Aroma" />
+    </div>
+
+    <!-- =============== TOAST =============== -->
+    <div id="toast" class="toast"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
